@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockhaven</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+
+<div id="hud" class="hidden">
+  <div id="crosshair">+</div>
+  <div id="vignette"></div>
+  <div id="info"></div>
+  <div id="debug" class="hidden"></div>
+  <div id="bottom">
+    <div id="breakbar"><div></div></div>
+    <div id="hearts"></div>
+    <div id="hotbar"></div>
+    <div id="helditem"></div>
+  </div>
+  <div id="chatlog"></div>
+  <input id="chatinput" class="hidden" maxlength="200" autocomplete="off" placeholder="Say something, or /day /night /who /seed">
+  <div id="toast"></div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="panel">
+    <h1>Blockhaven</h1>
+    <p class="tag">A multiplayer voxel sandbox. Same seed phrase, same world.</p>
+    <label>Your name <input id="name" maxlength="20" placeholder="Explorer"></label>
+    <label>Seed phrase <input id="seed" maxlength="80" placeholder="e.g. purple mountains at dawn"></label>
+    <div class="row"><button id="random">Random seed</button><button id="play" class="primary">Play</button></div>
+    <div id="worlds"></div>
+    <details>
+      <summary>How to play</summary>
+      <ul>
+        <li><b>WASD</b> move, <b>Space</b> jump/swim, <b>Shift</b> sprint, mouse to look</li>
+        <li><b>Left click</b> (hold) dig blocks / attack monsters</li>
+        <li><b>Right click</b> place blocks, eat food</li>
+        <li><b>1-9</b> or scroll wheel: hotbar. <b>E</b> inventory &amp; crafting</li>
+        <li><b>T</b> or <b>Enter</b> chat, <b>F3</b> debug, <b>F</b> toggle fly (cheat), <b>Q</b> drop item</li>
+        <li>Punch trees for logs, craft planks and a <b>Workbench</b>, then tools. Stand near a workbench to craft tools.</li>
+        <li>Monsters come out at night and live in caves. Puffs give meat; roast it with coal.</li>
+        <li>Iron ore needs a stone pickaxe and coal to smelt; crystal ore needs an iron pickaxe.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="panel center">
+    <h2>Paused</h2>
+    <p id="pauseinfo"></p>
+    <button id="resume" class="primary">Click to play</button>
+    <button id="quit">Leave world</button>
+  </div>
+</div>
+
+<div id="dead" class="screen hidden">
+  <div class="panel center">
+    <h2>You were defeated</h2>
+    <p id="deadmsg"></p>
+    <button id="respawn" class="primary">Respawn</button>
+  </div>
+</div>
+
+<div id="inventory" class="screen hidden">
+  <div class="panel wide">
+    <div class="invcols">
+      <div>
+        <h3>Inventory</h3>
+        <div id="invgrid"></div>
+        <h3>Hotbar</h3>
+        <div id="invhot"></div>
+        <p class="hint">Click a slot to pick up / swap. Right click splits a stack. Press E to close.</p>
+      </div>
+      <div>
+        <h3>Crafting <span id="tablestate"></span></h3>
+        <div id="recipes"></div>
+      </div>
+    </div>
+  </div>
+  <div id="cursoritem"></div>
+</div>
+
+<div id="error" class="screen hidden"><div class="panel center"><h2>Something went wrong</h2><p id="errmsg"></p></div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

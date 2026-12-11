@@ -1,0 +1,8 @@
+{
+  "name": "blockhaven",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Multiplayer voxel sandbox in the browser. No dependencies.",
+  "scripts": { "start": "node server.js", "test": "node test/smoke.js" }
+}
